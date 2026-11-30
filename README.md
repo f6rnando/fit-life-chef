@@ -1,32 +1,32 @@
-# FitLifeChef — Netlify site
+# Fit Life Chef — Sitio en Netlify
 
-Plain HTML/CSS/JS, no build step. Publish directory is the site root (`.`).
+HTML/CSS/JS sencillo, sin paso de compilación. El directorio de publicación es la raíz del sitio (`.`).
 
-## Deploy — Netlify Drop (quickest)
-1. Zip the contents of this folder (not the folder itself) so `index.html` is at the top level, or drag the folder.
-2. Go to https://app.netlify.com/drop and drag the folder / zip in.
-3. Netlify gives you a `*.netlify.app` link. Test every recipe page from that link.
+## Despliegue — Netlify Drop (lo más rápido)
+1. Comprime el contenido de esta carpeta (no la carpeta en sí) para que `index.html` quede en el nivel superior, o arrastra la carpeta.
+2. Ve a https://app.netlify.com/drop y arrastra la carpeta o el zip.
+3. Netlify te dará un enlace `*.netlify.app`. Prueba todas las páginas de recetas desde ese enlace.
 
-## Deploy — GitHub (recommended for updates)
-1. Create a new GitHub repo, e.g. `fitlifechef-site`, and upload these files (or `git push` them).
-2. In Netlify: Add new site → Import an existing project → GitHub → pick the repo.
-3. Build settings: Build command — leave blank. Publish directory — `.`
-4. Deploy. Every future `git push` redeploys automatically.
+## Despliegue — GitHub (recomendado para actualizaciones)
+1. Crea un repositorio nuevo en GitHub, p. ej. `fitlifechef-site`, y sube estos archivos (o haz `git push` con ellos).
+2. En Netlify: Add new site → Import an existing project → GitHub → elige el repositorio.
+3. Ajustes de compilación: Build command — déjalo en blanco. Publish directory — `.`
+4. Despliega. Cada `git push` futuro vuelve a desplegar automáticamente.
 
-## Custom domain — fitlifechef.com
-1. In Netlify: Site settings → Domain management → Add a domain → `fitlifechef.com` (and `www.fitlifechef.com`).
-2. Netlify will show DNS records. At your domain registrar, add them:
-   - For the apex domain: the A record(s) Netlify shows, or an ALIAS/ANAME record pointing to your Netlify site if your registrar supports it.
-   - For `www`: a CNAME pointing to your Netlify site address (`<your-site>.netlify.app`).
-3. Wait for DNS to propagate (usually minutes, up to 24 hours), then check https://fitlifechef.com/ loads. Netlify provisions HTTPS automatically.
-4. Note: fitlifechef.com did not resolve when checked on 2026-11-23, so confirm the domain is registered and its DNS is under your control before pointing it here.
+## Dominio personalizado — fitlifechef.com
+1. En Netlify: Site settings → Domain management → Add a domain → `fitlifechef.com` (y `www.fitlifechef.com`).
+2. Netlify mostrará los registros DNS. En tu registrador de dominio, agrégalos:
+   - Para el dominio principal: el registro o registros A que muestre Netlify, o un registro ALIAS/ANAME que apunte a tu sitio de Netlify si tu registrador lo admite.
+   - Para `www`: un CNAME que apunte a la dirección de tu sitio de Netlify (`<your-site>.netlify.app`).
+3. Espera a que el DNS se propague (normalmente minutos, hasta 24 horas) y luego comprueba que https://fitlifechef.com/ cargue. Netlify provisiona HTTPS automáticamente.
+4. Nota: fitlifechef.com no resolvía cuando se comprobó el 2026-11-23, así que confirma que el dominio esté registrado y que su DNS esté bajo tu control antes de apuntarlo aquí.
 
-## Structure
-- `/index.html` home, `/recipes/` all recipes, `/categories/<slug>/` 8 categories,
-  `/recipes/<slug>/` 21 recipe pages, `/this-week/` launch-week schedule, `/about/`
-- `/styles.css`, `/main.js`, `/images/` (JPG food photos, generated Nov 2026 — replace with real food photos using the same filenames if you prefer)
+## Estructura
+- `/index.html` inicio, `/recipes/` todas las recetas, `/categories/<slug>/` 8 categorías,
+  `/recipes/<slug>/` 21 páginas de recetas, `/this-week/` calendario de la semana de lanzamiento, `/about/`
+- `/styles.css`, `/main.js`, `/images/` (fotos de comida JPG, generadas en nov 2026 — sustitúyelas por fotos reales de comida con los mismos nombres de archivo si lo prefieres)
 - `/sitemap.xml`, `/robots.txt`, `/netlify.toml`
 
-## Nutrition
-Calculated per serving from the ingredients listed, using USDA FoodData Central
-reference values (https://fdc.nal.usda.gov/). Calculations, not lab analysis.
+## Nutrición
+Calculada por porción a partir de los ingredientes listados, con valores de referencia de USDA FoodData Central
+(https://fdc.nal.usda.gov/). Cálculos, no análisis de laboratorio.
