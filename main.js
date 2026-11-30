@@ -1,8 +1,8 @@
-// FitLifeChef — search and filters for /recipes/, share helper for recipe pages.
+// Fit Life Chef — búsqueda y filtros para /recipes/, ayuda para compartir en las páginas de recetas.
 function shareRecipe(url, title){
   if(navigator.share){ navigator.share({title:title, url:url}).catch(function(){}); }
-  else if(navigator.clipboard){ navigator.clipboard.writeText(url).then(function(){ alert('Link copied: ' + url); }); }
-  else { prompt('Copy this link:', url); }
+  else if(navigator.clipboard){ navigator.clipboard.writeText(url).then(function(){ alert('Enlace copiado: ' + url); }); }
+  else { prompt('Copia este enlace:', url); }
 }
 document.addEventListener('DOMContentLoaded', function(){
   var q = document.getElementById('search');
@@ -24,7 +24,7 @@ document.addEventListener('DOMContentLoaded', function(){
       el.style.display = ok ? '' : 'none';
       if(ok) shown++;
     });
-    if(count) count.textContent = shown + ' recipe' + (shown === 1 ? '' : 's');
+    if(count) count.textContent = shown + (shown === 1 ? ' receta' : ' recetas');
   }
   q.addEventListener('input', apply);
   if(cat) cat.addEventListener('change', apply);
